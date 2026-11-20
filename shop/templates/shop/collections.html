@@ -1,45 +1,60 @@
 {% extends 'shop/layouts/main.html' %}
-{% block title %}
-  Registration | ShopKart
-{% endblock title %}
+{% block title %}All Categories | ShopKart{% endblock title %}
+
 {% block content %}
-  <section class="py-5 text-center container" style="margin-top:70px;">
-    <div class="row py-lg-5">
-      <div class="col-lg-6 col-md-8 mx-auto">
-        <h1 class="fw-light">Bestsellers</h1>
-        <p class="lead text-muted">Our most popular products based on sales. Updated hourly.</p>
-        <p>
-          <a href="{% url 'login' %}" class="btn btn-primary my-2">Already User</a>
-          <a href="{% url 'register' %}" class="btn btn-secondary my-2">Register</a>
-        </p>
-      </div>
+<div class="container py-4 my-3">
+
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}">Home</a></li>
+      <li class="breadcrumb-item active">Categories</li>
+    </ol>
+  </nav>
+
+  <!-- Category Header Hero -->
+  <div class="p-4 p-md-5 mb-4 rounded-4 bg-white shadow-sm border d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div>
+      <span class="badge bg-primary-subtle text-primary fw-bold mb-2 px-3 py-1 rounded-pill">Explore Our Catalog</span>
+      <h2 class="fw-bold text-dark mb-1">Featured Categories</h2>
+      <p class="text-muted mb-0">Browse through thousands of top branded products at unbeatable discounts.</p>
     </div>
-  </section>
+    {% if not request.user.is_authenticated %}
+      <div class="d-flex gap-2">
+        <a href="{% url 'login' %}" class="btn btn-outline-primary rounded-pill px-4">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-primary rounded-pill px-4">Register</a>
+      </div>
+    {% endif %}
+  </div>
 
-  <section class="bg-light py-4 my-5" style="min-height:600px;">
-    <div class="container">
-      <div class="row">
-        <div class="col-12">
-          <h4 class="mb-3">Categories</h4>
-          <hr style="border-color:#b8bfc2;">
-          {% include 'shop/inc/message.html' %}
-        </div>
-
-        {% for item in catagory %}
-        <div class="col-md-4 col-lg-3">
-          <div class="card my-3">
-            <img src="{{ item.image.url }}" class="card-image-top" alt="Categories">
-            <a href="{% url 'collectionsview' item.name %}">
-              <div class="card-body">
-                <h5 class="card-title text-primary">{{ item.name }}</h5>
-                <p class="card-text">{{ item.description }}</p>
-              </div>
-            </a>
+  <!-- Categories Grid -->
+  <div class="row g-4">
+    {% for item in catagory %}
+    <div class="col-6 col-md-4 col-lg-3">
+      <a href="{% url 'collectionsview' item.name %}" class="text-decoration-none">
+        <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden product-card">
+          <div style="height: 180px; overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center; padding: 12px;">
+            {% if item.image %}
+              <img src="{{ item.image.url }}" class="img-fluid" style="max-height: 100%; object-fit: contain; transition: transform 0.3s;" alt="{{ item.name }}">
+            {% else %}
+              <i class="fa-solid fa-shapes fa-4x text-muted"></i>
+            {% endif %}
+          </div>
+          <div class="card-body bg-white p-3 text-center border-top">
+            <h6 class="fw-bold text-dark mb-1">{{ item.name }}</h6>
+            <p class="text-muted small text-truncate mb-2">{{ item.description }}</p>
+            <span class="text-primary fw-semibold small">Explore Now <i class="fa-solid fa-arrow-right small ms-1"></i></span>
           </div>
         </div>
-        {% endfor %}
-
-      </div>
+      </a>
     </div>
-  </section>
+    {% empty %}
+    <div class="col-12 text-center py-5">
+      <i class="fa-solid fa-folder-open fa-3x text-muted mb-3"></i>
+      <h5>No Categories Available</h5>
+      <p class="text-muted">Please add categories from the admin dashboard.</p>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
 {% endblock content %}

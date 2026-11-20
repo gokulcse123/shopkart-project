@@ -8,8 +8,16 @@ import json
  
  
 def home(request):
-  products=Product.objects.filter(trending=1)
-  return render(request,"shop/index.html",{"products":products})
+  products = Product.objects.filter(trending=1, status=0)
+  categories = Category.objects.filter(status=0)
+  return render(request, "shop/index.html", {"products": products, "categories": categories})
+
+def search(request):
+  query = request.GET.get('q', '').strip()
+  products = []
+  if query:
+    products = Product.objects.filter(name__icontains=query, status=0)
+  return render(request, "shop/products/search.html", {"products": products, "query": query})
  
 def favviewpage(request):
   if request.user.is_authenticated:
@@ -111,8 +119,12 @@ def register(request):
     form=CustomUserForm(request.POST)
     if form.is_valid():
       form.save()
-      messages.success(request,"Registration Success You can Login Now..!")
+      messages.success(request,"Registration Success! You can Login Now.")
       return redirect('/login')
+    else:
+      for field, errors in form.errors.items():
+        for error in errors:
+          messages.error(request, error)
   return render(request,"shop/register.html",{'form':form})
  
  

@@ -15,4 +15,5 @@ urlpatterns = [
     path('collections/<str:name>/', views.collectionsview, name="collectionsview"),
     path('collections/<str:cname>/<str:pname>/', views.product_details, name="product_details"),
     path('addtocart/', views.add_to_cart, name="addtocart"),
+    path('search/', views.search, name="search"),
 ]

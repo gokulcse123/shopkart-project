@@ -1,63 +1,175 @@
 {% extends 'shop/layouts/main.html' %}
-{% block title %}
-  Registration | ShopKart
-{% endblock title %}
+{% block title %}Create Account | ShopKart - Next-Gen Shopping{% endblock title %}
+{% block messages %}{% endblock messages %}
+
 {% block content %}
-  <div class="container" style="margin-top:70px;min-height:600px;">
-    <div class="row">
-      <div class="col-12">
-        <h4 class="mb-3"> New User Registration</h4>
-        <hr style="border-color:#b8bfc2;">
-        {% include 'shop/inc/message.html' %}
-      </div>
-    </div>
-    <section class="py-4" >
-      <div class="container">
-        <div class="row">
-          <div class="col-6">
-            <form method="post" action="">
-              {% csrf_token %}
-              <div class="mb-4">
-                <label for="" class="form-label">User Name</label>
-                {{form.username}}
-              </div>
-              <div class="mb-4">
-                <label for="" class="form-label">User Email</label>
-                {{form.email}}
-              </div>
-              <div class="mb-4">
-                <label for="" class="form-label">Password</label>
-                {{form.password1}}
-              </div>
-              <div class="mb-4">
-                <label for="" class="form-label">Confirm Password</label>
-                {{form.password2}}
-              </div>
-              <button type="submit" class="btn btn-primary">Register</button>
-            </form>
-            <p class="my-2">Already user ? <a href="{% url 'login' %}">Login Now</a> </p>
+<div class="container py-4 my-3">
+  <div class="auth-page-container">
+    
+    <div class="auth-card-3d">
+      <div class="row g-0">
+        
+        <!-- Left Showcase Side (ShopKart 3D Brand Panel) -->
+        <div class="col-lg-5 auth-brand-side d-none d-lg-flex">
+          <div>
+            <div class="auth-brand-badge">
+              <i class="fa-solid fa-gift text-warning"></i>
+              <span>Join ShopKart Family</span>
+            </div>
+            <h2 class="auth-brand-title">Start Shopping With Smart Perks</h2>
+            <p class="auth-brand-subtitle">
+              Join thousands of delighted shoppers. Enjoy member discounts, saved wishlists, and seamless one-click ordering.
+            </p>
           </div>
-          <div class="col-6">
-            
-                {% if form.errors.username %}
-                  <label class="text-danger d-block">{{ form.errors.username }}</label>
-                {% endif %}
-            
-                {% if form.errors.email %}
-                <label class="text-danger d-block">{{ form.errors.email }}</label>
-                {% endif %}
-              
-                {% if form.errors.password1 %}
-                <label class="text-danger d-block">{{ form.errors.password1 }}</label>
-                {% endif %}
-              
-                {% if form.errors.password2 %}
-                <label class="text-danger d-block">{{ form.errors.password2 }}</label>
-                {% endif %}
-              
+
+          <!-- 3D Feature Pills -->
+          <div class="auth-feature-list">
+            <div class="auth-feature-card">
+              <div class="auth-feature-icon icon-gift">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <div class="auth-feature-text">
+                <h6>Welcome Bonus Deals</h6>
+                <p>Instant discounts on your very first order</p>
+              </div>
+            </div>
+
+            <div class="auth-feature-card">
+              <div class="auth-feature-icon icon-speed">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="auth-feature-text">
+                <h6>Priority Order Processing</h6>
+                <p>Fast track dispatch on thousands of trending items</p>
+              </div>
+            </div>
+
+            <div class="auth-feature-card">
+              <div class="auth-feature-icon icon-shield">
+                <i class="fa-solid fa-lock"></i>
+              </div>
+              <div class="auth-feature-text">
+                <h6>Verified Account Security</h6>
+                <p>Advanced data privacy &amp; zero-hassle returns</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bottom Trust Rating -->
+          <div class="auth-trust-pill">
+            <div class="auth-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <span class="text-white fw-bold ms-1">5.0/5</span>
+            </div>
+            <span class="text-white-50">100% Free &amp; Instant Setup</span>
           </div>
         </div>
+
+        <!-- Right Form Side -->
+        <div class="col-lg-7 col-12 auth-form-side">
+          <div class="auth-form-header">
+            <div class="d-inline-flex align-items-center gap-2 mb-2 text-primary fw-semibold small">
+              <i class="fa-solid fa-user-plus"></i>
+              <span>NEW REGISTRATION</span>
+            </div>
+            <h3>Create Account ✨</h3>
+            <p>Fill in your basic information to get started in seconds.</p>
+          </div>
+
+          {% include 'shop/inc/message.html' %}
+
+          <form method="POST" action="">
+            {% csrf_token %}
+            
+            <!-- Username Input -->
+            <div class="auth-input-group">
+              <label class="auth-input-label">Choose Username</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-user auth-input-icon"></i>
+                {{ form.username }}
+              </div>
+              {% if form.errors.username %}
+                <div class="text-danger small mt-1"><i class="fa-solid fa-circle-exclamation me-1"></i>{{ form.errors.username }}</div>
+              {% endif %}
+            </div>
+
+            <!-- Email Address Input -->
+            <div class="auth-input-group">
+              <label class="auth-input-label">Email Address</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-envelope auth-input-icon"></i>
+                {{ form.email }}
+              </div>
+              {% if form.errors.email %}
+                <div class="text-danger small mt-1"><i class="fa-solid fa-circle-exclamation me-1"></i>{{ form.errors.email }}</div>
+              {% endif %}
+            </div>
+
+            <!-- Password Input -->
+            <div class="auth-input-group">
+              <label class="auth-input-label">Password</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-lock auth-input-icon"></i>
+                {{ form.password1 }}
+              </div>
+              {% if form.errors.password1 %}
+                <div class="text-danger small mt-1"><i class="fa-solid fa-circle-exclamation me-1"></i>{{ form.errors.password1 }}</div>
+              {% endif %}
+            </div>
+
+            <!-- Confirm Password Input -->
+            <div class="auth-input-group">
+              <label class="auth-input-label">Confirm Password</label>
+              <div class="auth-input-wrap">
+                <i class="fa-solid fa-shield-halved auth-input-icon"></i>
+                {{ form.password2 }}
+              </div>
+              {% if form.errors.password2 %}
+                <div class="text-danger small mt-1"><i class="fa-solid fa-circle-exclamation me-1"></i>{{ form.errors.password2 }}</div>
+              {% endif %}
+            </div>
+
+            <!-- Terms Checkbox -->
+            <div class="form-check my-3">
+              <input class="form-check-input" type="checkbox" value="1" id="termsAgree" required checked>
+              <label class="form-check-label small text-secondary" for="termsAgree">
+                I agree to the <a href="javascript:void(0)" class="text-primary text-decoration-none">Terms of Service</a> and <a href="javascript:void(0)" class="text-primary text-decoration-none">Privacy Policy</a>
+              </label>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn-auth-gradient">
+              <span>Create My Account</span>
+              <i class="fa-solid fa-circle-check"></i>
+            </button>
+
+            <!-- Micro Trust -->
+            <div class="auth-secure-badge">
+              <i class="fa-solid fa-shield-halved text-success"></i>
+              <span>Your personal data is encrypted &amp; never shared with third parties.</span>
+            </div>
+          </form>
+
+          <!-- Alt Switcher -->
+          <div class="auth-alt-footer">
+            <p class="auth-alt-text">
+              Already have an account?
+              <a href="{% url 'login' %}" class="auth-alt-link">
+                Log in here
+                <i class="fa-solid fa-arrow-right small ms-1"></i>
+              </a>
+            </p>
+          </div>
+
+        </div>
+
       </div>
-    </section>
+    </div>
+
   </div>
+</div>
 {% endblock content %}

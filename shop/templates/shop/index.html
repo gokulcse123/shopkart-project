@@ -1,40 +1,172 @@
 {% extends 'shop/layouts/main.html' %}
-{% block title %}
-ShopKart | Online Shopping
-{% endblock title %}
+{% block title %}ShopKart | Online Shopping for Electronics, Fashion, Home & More{% endblock title %}
 
 {% block content %}
-{% include 'shop/inc/slider.html' %}
-  <div class="container" style="margin-top:70px;" >
-    <div class="row">
-      <div class="col-12">
-        <h4 class="mb-3"> Latest Offfers</h4>
-        <hr style="border-color:#b8bfc2;">
-      </div>
-      {% for item in products %}
-  <div class="col-md-4 col-lg-3">
-    <div class="card my-3">
-      <img src="{{ item.product_image.url }}" class="card-image-top" alt="{{ item.name }}">
-      {% if item.category %}
-        <a href="{% url 'product_details' item.category.name item.name %}">
-          <div class="card-body">
-            <h5 class="card-title text-primary">{{ item.name }}</h5>
-            <p class="card-text">
-              <span class="float-start old_price"><s>Rs.{{ item.original_price|floatformat:0 }}</s></span>
-              <span class="float-end new_price">Rs.{{ item.selling_price|floatformat:0 }}</span>
-            </p>
-          </div>
-        </a>
-      {% else %}
-        <div class="card-body">
-          <h5 class="card-title text-primary">{{ item.name }}</h5>
-          <p class="text-danger">Category not assigned</p>
-        </div>
-      {% endif %}
-    </div>
-  </div>
-{% endfor %}
 
+<!-- Hero Slider -->
+{% include 'shop/inc/slider.html' %}
+
+<!-- Trust Badges (Amazon / Flipkart Style) -->
+<div class="container my-4">
+  <div class="row g-3">
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white rounded-3 shadow-sm d-flex align-items-center gap-3 border">
+        <i class="fa-solid fa-truck-fast text-primary fa-2x"></i>
+        <div>
+          <h6 class="mb-0 fw-bold small">Free Delivery</h6>
+          <span class="text-muted" style="font-size:0.75rem;">On orders over ₹499</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white rounded-3 shadow-sm d-flex align-items-center gap-3 border">
+        <i class="fa-solid fa-shield-halved text-success fa-2x"></i>
+        <div>
+          <h6 class="mb-0 fw-bold small">100% Authentic</h6>
+          <span class="text-muted" style="font-size:0.75rem;">Direct from brands</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white rounded-3 shadow-sm d-flex align-items-center gap-3 border">
+        <i class="fa-solid fa-rotate-left text-warning fa-2x"></i>
+        <div>
+          <h6 class="mb-0 fw-bold small">7 Days Return</h6>
+          <span class="text-muted" style="font-size:0.75rem;">Hassle free replacement</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="p-3 bg-white rounded-3 shadow-sm d-flex align-items-center gap-3 border">
+        <i class="fa-solid fa-lock text-danger fa-2x"></i>
+        <div>
+          <h6 class="mb-0 fw-bold small">Secure Payments</h6>
+          <span class="text-muted" style="font-size:0.75rem;">SSL encrypted checkout</span>
+        </div>
+      </div>
     </div>
   </div>
+</div>
+
+<!-- Trending Products Section -->
+<div class="container my-4">
+  <div class="section-card-header shadow-sm">
+    <h5 class="section-title">
+      <i class="fa-solid fa-fire text-danger"></i> Trending & Best Offers
+    </h5>
+    <a href="{% url 'collections' %}" class="btn btn-primary btn-sm rounded-pill px-3">
+      View All <i class="fa-solid fa-arrow-right small ms-1"></i>
+    </a>
+  </div>
+
+  <div class="section-card-body">
+    <div class="row g-3 g-md-4">
+      {% for item in products %}
+      <div class="col-6 col-md-4 col-lg-3">
+        <div class="product-card h-100">
+          
+          <!-- Floating 3D Trending Badge -->
+          {% if item.trending %}
+            <span class="badge-trending-3d"><i class="fa-solid fa-bolt"></i> HOT</span>
+          {% endif %}
+
+          <!-- Floating 3D Wishlist Heart Button -->
+          <button class="card-wishlist-btn" onclick="quickFav('{{ item.id }}', this)" title="Add to Wishlist">
+            <i class="fa-regular fa-heart"></i>
+          </button>
+
+          <!-- Product Image with 3D Canvas -->
+          <div class="product-img-wrapper">
+            {% if item.category %}
+              <a href="{% url 'product_details' item.category.name item.name %}">
+                <img src="{{ item.product_image.url }}" class="product-img" alt="{{ item.name }}">
+              </a>
+            {% else %}
+              <img src="{{ item.product_image.url }}" class="product-img" alt="{{ item.name }}">
+            {% endif %}
+          </div>
+
+          <!-- Product Info Body -->
+          <div class="product-card-body">
+            
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="product-vendor-pill">{{ item.vendor }}</span>
+              <span class="stock-tag-3d"><i class="fa-solid fa-circle" style="font-size: 6px;"></i> In Stock</span>
+            </div>
+
+            <h6 class="product-title-3d">
+              {% if item.category %}
+                <a href="{% url 'product_details' item.category.name item.name %}">{{ item.name }}</a>
+              {% else %}
+                {{ item.name }}
+              {% endif %}
+            </h6>
+
+            <!-- Rating & Reviews -->
+            <div class="product-meta-row">
+              <span class="rating-badge-3d"><i class="fa-solid fa-star" style="font-size: 9px;"></i> 4.4</span>
+              <span class="text-muted small" style="font-size: 0.75rem;">(1.2k ratings)</span>
+            </div>
+
+            <!-- Price & Discount -->
+            <div class="mt-auto">
+              <div class="price-box-3d">
+                <span class="selling-price-3d">₹{{ item.selling_price|floatformat:0 }}</span>
+                <span class="original-price-3d">₹{{ item.original_price|floatformat:0 }}</span>
+                <span class="discount-pill-3d">Special Price</span>
+              </div>
+
+              {% if item.category %}
+                <a href="{% url 'product_details' item.category.name item.name %}" class="btn-card-action">
+                  <span>View Product</span> <i class="fa-solid fa-arrow-right-long"></i>
+                </a>
+              {% endif %}
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+      {% empty %}
+      <div class="col-12 py-5 text-center">
+        <i class="fa-solid fa-box-open fa-3x text-muted mb-3"></i>
+        <h5>No Trending Products Found</h5>
+        <p class="text-muted">Explore our full catalog by clicking Collections below.</p>
+        <a href="{% url 'collections' %}" class="btn btn-primary rounded-pill px-4">Browse Categories</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
 {% endblock content %}
+
+{% block scripts %}
+<script>
+function quickFav(productId, btnElement) {
+  fetch("/fav/", {
+    method: 'POST',
+    credentials: 'same-origin',
+    headers: {
+      'Accept': 'application/json',
+      'X-Requested-With': 'XMLHttpRequest',
+      'X-CSRFToken': '{{ csrf_token }}',
+    },
+    body: JSON.stringify({ 'pid': productId })
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data['status']);
+    if (data['status'] === 'Product Added to Favourite') {
+      const icon = btnElement.querySelector('i');
+      if (icon) {
+        icon.classList.remove('fa-regular');
+        icon.classList.add('fa-solid');
+        btnElement.style.color = '#ef4444';
+      }
+    }
+  })
+  .catch(err => console.error('Wishlist error:', err));
+}
+</script>
+{% endblock scripts %}

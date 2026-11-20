@@ -1,23 +1,609 @@
-<nav class="navbar navbar-expand-lg  navbar-dark bg-dark fixed-top">
-  <div class="container">
-    <a class="navbar-brand" href="{% url 'home' %}"><i class="fa fa-cart-plus"></i> ShopKart</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNavAltMarkup">
-      <div class="navbar-nav ms-auto">
-        <a class="nav-link" aria-current="page" href="{% url 'home' %}"><i class="fa fa-home"></i> Home</a>
-        {% if request.user.is_authenticated %}
-          <a class="nav-link" aria-current="page" href="#"><i class="fa fa-user"></i> {{request.user}}</a>
-          <a class="nav-link" aria-current="page" href="{% url 'logout' %}"><i class="fa fa-sign-out"></i> Logout</a>
-        {% else %}
-          <a class="nav-link" href="{% url 'login' %}"><i class="fa fa-sign-in"></i> Login</a>
-          <a class="nav-link" href="{% url 'register' %}"><i class="fa fa-users"></i> Register</a>
-        {% endif %}
-          <a class="nav-link" href="{% url 'collections' %}"><i class="fa fa-cubes"></i> Collections</a>
-          <a class="nav-link" href="{% url 'cart' %}"><i class="fa fa-shopping-cart"></i> Cart</a>
-          <a class="nav-link" href="{% url 'favviewpage' %}"><i class="fa fa-heart"></i> Favourite</a>
+{% load static %}
+<style>
+/* ========================================================
+   SHOPKART SIGNATURE CREATIVE HEADER & 3D CATEGORY ISLAND
+   ======================================================== */
+.sk-header-wrap {
+  background: #ffffff;
+  border-bottom: 1px solid #f1f5f9;
+  position: sticky;
+  top: 0;
+  z-index: 1040;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+/* Brand Logo */
+.sk-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+
+.sk-brand-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 1.25rem;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+  transition: transform 0.3s ease;
+}
+
+.sk-brand:hover .sk-brand-icon {
+  transform: rotate(-8deg) scale(1.05);
+}
+
+.sk-brand-text {
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+
+.sk-brand-text span {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Creative Smart Search Pod */
+.sk-search-pod {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 50px;
+  padding: 4px 6px 4px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  transition: all 0.25s ease;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.sk-search-pod:focus-within {
+  background: #ffffff;
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.12), 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.sk-search-input {
+  border: none;
+  background: transparent;
+  outline: none;
+  width: 100%;
+  font-size: 0.92rem;
+  color: #0f172a;
+}
+
+.sk-search-input::placeholder {
+  color: #94a3b8;
+  font-size: 0.88rem;
+}
+
+.sk-search-btn {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4);
+  color: #ffffff !important;
+  border: none;
+  border-radius: 50px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(79, 70, 229, 0.35);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.sk-search-btn:hover {
+  transform: scale(1.06);
+}
+
+/* Right Nav Buttons */
+.sk-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #334155 !important;
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  background: transparent;
+}
+
+.sk-nav-btn:hover {
+  background: #f1f5f9;
+  color: #4f46e5 !important;
+}
+
+.sk-login-pill {
+  background: linear-gradient(135deg, #4f46e5, #06b6d4) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+  font-size: 0.9rem;
+  padding: 7px 22px;
+  border-radius: 50px;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+  transition: all 0.2s ease;
+  text-decoration: none;
+}
+
+.sk-login-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(79, 70, 229, 0.45);
+  color: #ffffff !important;
+}
+
+.sk-badge-count {
+  background: #ef4444;
+  color: #ffffff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  margin-left: 2px;
+}
+
+/* ========================================================
+   CREATIVE 3D CATEGORY ISLAND BAR (ZERO SCROLLBAR + AUTO-SCROLL)
+   ======================================================== */
+.sk-category-island {
+  background: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px 0 10px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  position: relative;
+}
+
+.sk-cat-container-rel {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sk-cat-track {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+  overflow-x: auto !important;
+  white-space: nowrap !important;
+  padding: 4px 4px !important;
+  margin: 0 !important;
+  scroll-behavior: smooth;
+  /* Hide scrollbar on all browsers */
+  scrollbar-width: none !important; /* Firefox */
+  -ms-overflow-style: none !important; /* IE/Edge */
+}
+
+.sk-cat-track::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+
+/* Glassmorphism Floating Navigation Arrow Buttons */
+.sk-cat-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.2s ease;
+}
+
+.sk-cat-arrow-btn:hover {
+  background: #4f46e5;
+  color: #ffffff;
+  border-color: #4f46e5;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+}
+
+.sk-cat-arrow-btn.left {
+  left: -12px;
+}
+
+.sk-cat-arrow-btn.right {
+  right: -12px;
+}
+
+/* Individual Category 3D Pod */
+.sk-cat-pod {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #f8fafc !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 7px 16px 7px 8px !important;
+  border-radius: 50px !important;
+  text-decoration: none !important;
+  transition: all 0.25s ease !important;
+  flex-shrink: 0 !important;
+  position: relative !important;
+}
+
+.sk-cat-pod:hover {
+  background: #ffffff !important;
+  border-color: #cbd5e1 !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08) !important;
+}
+
+.sk-cat-pod.active-pod {
+  background: #eef2ff !important;
+  border-color: #818cf8 !important;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15) !important;
+}
+
+/* 3D Colorful Icon Spheres */
+.sk-cat-sphere {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.sk-cat-pod:hover .sk-cat-sphere {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.sk-sphere-deals { background: linear-gradient(135deg, #ff416c, #ff4b2b); box-shadow: 0 4px 12px rgba(255, 65, 108, 0.4); }
+.sk-sphere-mobiles { background: linear-gradient(135deg, #2563eb, #38bdf8); box-shadow: 0 4px 12px rgba(37, 99, 235, 0.4); }
+.sk-sphere-fashion { background: linear-gradient(135deg, #8b5cf6, #ec4899); box-shadow: 0 4px 12px rgba(139, 92, 246, 0.4); }
+.sk-sphere-laptops { background: linear-gradient(135deg, #059669, #10b981); box-shadow: 0 4px 12px rgba(5, 150, 105, 0.4); }
+.sk-sphere-home { background: linear-gradient(135deg, #d97706, #f59e0b); box-shadow: 0 4px 12px rgba(217, 119, 6, 0.4); }
+.sk-sphere-appliances { background: linear-gradient(135deg, #4f46e5, #6366f1); box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4); }
+.sk-sphere-beauty { background: linear-gradient(135deg, #e11d48, #fb7185); box-shadow: 0 4px 12px rgba(225, 29, 72, 0.4); }
+.sk-sphere-books { background: linear-gradient(135deg, #0284c7, #06b6d4); box-shadow: 0 4px 12px rgba(2, 132, 199, 0.4); }
+.sk-sphere-toys { background: linear-gradient(135deg, #7c3aed, #c084fc); box-shadow: 0 4px 12px rgba(124, 58, 237, 0.4); }
+.sk-sphere-sports { background: linear-gradient(135deg, #16a34a, #84cc16); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.4); }
+.sk-sphere-furniture { background: linear-gradient(135deg, #9333ea, #c084fc); box-shadow: 0 4px 12px rgba(147, 51, 234, 0.4); }
+
+/* Pod Text Details */
+.sk-cat-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.sk-cat-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.2;
+}
+
+.sk-cat-tag {
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sk-cat-pod.active-pod .sk-cat-title {
+  color: #4f46e5;
+}
+
+.sk-cat-pod.active-pod .sk-cat-tag {
+  color: #4f46e5;
+  font-weight: 700;
+}
+</style>
+
+<!-- Top Header Navigation (ShopKart Signature Creative Brand) -->
+<header class="sk-header-wrap">
+  <div class="container-fluid px-lg-5">
+    <div class="d-flex align-items-center justify-content-between gap-3 py-2">
+      
+      <!-- Logo -->
+      <a class="sk-brand" href="{% url 'home' %}">
+        <div class="sk-brand-icon">
+          <i class="fa-solid fa-bolt"></i>
+        </div>
+        <div>
+          <div class="sk-brand-text">Shop<span>Kart</span></div>
+        </div>
+      </a>
+
+      <!-- Creative Smart Search Pod -->
+      <div class="flex-grow-1 mx-2 mx-md-4">
+        <form action="{% url 'search' %}" method="GET" class="sk-search-pod my-0">
+          <i class="fa-solid fa-magnifying-glass text-muted"></i>
+          <input 
+            type="text" 
+            name="q" 
+            value="{{ query|default:'' }}"
+            class="sk-search-input" 
+            placeholder="Search over 10,000+ products, brands and deals..." 
+            autocomplete="off"
+            required
+          >
+          <button type="submit" class="sk-search-btn" title="Search">
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </form>
       </div>
+
+      <!-- Right Header Actions -->
+      <div class="d-flex align-items-center gap-2 flex-shrink-0">
+        
+        <!-- Wishlist -->
+        <a href="{% url 'favviewpage' %}" class="sk-nav-btn" title="Wishlist">
+          <i class="fa-regular fa-heart text-danger fs-5"></i>
+          <span class="d-none d-md-inline">Wishlist</span>
+          {% if fav_count > 0 %}
+            <span class="sk-badge-count">{{ fav_count }}</span>
+          {% endif %}
+        </a>
+
+        <!-- Cart -->
+        <a href="{% url 'cart' %}" class="sk-nav-btn position-relative" title="Cart">
+          <i class="fa-solid fa-bag-shopping text-primary fs-5"></i>
+          <span class="d-none d-md-inline">Cart</span>
+          {% if cart_count > 0 %}
+            <span class="sk-badge-count">{{ cart_count }}</span>
+          {% endif %}
+        </a>
+
+        <!-- User / Login -->
+        {% if request.user.is_authenticated %}
+          <div class="dropdown">
+            <button class="btn sk-nav-btn dropdown-toggle border-0" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+              <i class="fa-regular fa-circle-user fs-5 text-primary"></i>
+              <span class="fw-semibold">{{ request.user.username }}</span>
+            </button>
+            <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 mt-2 py-2">
+              <li class="px-3 py-2 border-bottom">
+                <span class="small text-muted d-block">Signed in as</span>
+                <span class="fw-bold text-dark">{{ request.user.username }}</span>
+              </li>
+              <li><a class="dropdown-item py-2" href="{% url 'cart' %}"><i class="fa-solid fa-box text-primary me-2"></i> My Orders</a></li>
+              <li><a class="dropdown-item py-2" href="{% url 'favviewpage' %}"><i class="fa-solid fa-heart text-danger me-2"></i> My Wishlist</a></li>
+              <li><a class="dropdown-item py-2" href="{% url 'collections' %}"><i class="fa-solid fa-tags text-success me-2"></i> All Categories</a></li>
+              {% if request.user.is_staff %}
+                <li><hr class="dropdown-divider my-1"></li>
+                <li><a class="dropdown-item py-2" href="/admin" target="_blank"><i class="fa-solid fa-gear text-secondary me-2"></i> Django Admin</a></li>
+              {% endif %}
+              <li><hr class="dropdown-divider my-1"></li>
+              <li><a class="dropdown-item py-2 text-danger" href="{% url 'logout' %}"><i class="fa-solid fa-right-from-bracket me-2"></i> Logout</a></li>
+            </ul>
+          </div>
+        {% else %}
+          <a href="{% url 'login' %}" class="sk-login-pill">
+            <i class="fa-solid fa-user me-1"></i> Login
+          </a>
+        {% endif %}
+
+      </div>
+
+    </div>
+  </div>
+</header>
+
+<!-- ShopKart Signature 3D Category Island Bar (Zero Scrollbar + Smooth Auto-Scroll) -->
+<nav class="sk-category-island">
+  <div class="container-fluid px-lg-5">
+    <div class="sk-cat-container-rel">
+      
+      <!-- Left Arrow Button -->
+      <button class="sk-cat-arrow-btn left" id="catScrollLeft" type="button" title="Scroll Left">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <!-- Scrollable Track (Zero Scrollbar) -->
+      <div class="sk-cat-track" id="catScrollTrack">
+        
+        <!-- 1. All Deals / Trending (Active) -->
+        <a href="{% url 'home' %}" class="sk-cat-pod active-pod">
+          <div class="sk-cat-sphere sk-sphere-deals">
+            <i class="fa-solid fa-fire"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Trending Deals</span>
+            <span class="sk-cat-tag">Hot Offers</span>
+          </div>
+        </a>
+
+        <!-- 2. Mobiles & 5G -->
+        <a href="{% url 'collectionsview' 'Mobiles' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-mobiles">
+            <i class="fa-solid fa-mobile-screen"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Smartphones</span>
+            <span class="sk-cat-tag">5G &amp; Tech</span>
+          </div>
+        </a>
+
+        <!-- 3. Fashion & Wear -->
+        <a href="{% url 'collectionsview' 'Fashion' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-fashion">
+            <i class="fa-solid fa-shirt"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Fashion Wear</span>
+            <span class="sk-cat-tag">Top Brands</span>
+          </div>
+        </a>
+
+        <!-- 4. Laptops & Gadgets -->
+        <a href="{% url 'collectionsview' 'Electronics' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-laptops">
+            <i class="fa-solid fa-laptop"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Electronics</span>
+            <span class="sk-cat-tag">Audio &amp; PC</span>
+          </div>
+        </a>
+
+        <!-- 5. Appliances -->
+        <a href="{% url 'collectionsview' 'Appliances' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-appliances">
+            <i class="fa-solid fa-tv"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Appliances</span>
+            <span class="sk-cat-tag">Smart Home</span>
+          </div>
+        </a>
+
+        <!-- 6. Home & Living -->
+        <a href="{% url 'collectionsview' 'Home' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-home">
+            <i class="fa-solid fa-couch"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Home Living</span>
+            <span class="sk-cat-tag">Decor &amp; Care</span>
+          </div>
+        </a>
+
+        <!-- 7. Beauty & Personal -->
+        <a href="{% url 'collectionsview' 'Beauty' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-beauty">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Beauty &amp; Glow</span>
+            <span class="sk-cat-tag">Personal Care</span>
+          </div>
+        </a>
+
+        <!-- 8. Books & Stationery -->
+        <a href="{% url 'collectionsview' 'Books' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-books">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Books &amp; Reads</span>
+            <span class="sk-cat-tag">Bestsellers</span>
+          </div>
+        </a>
+
+        <!-- 9. Toys & Kids -->
+        <a href="{% url 'collectionsview' 'Toys' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-toys">
+            <i class="fa-solid fa-gamepad"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Toys &amp; Kids</span>
+            <span class="sk-cat-tag">Games &amp; Fun</span>
+          </div>
+        </a>
+
+        <!-- 10. Sports & Fitness -->
+        <a href="{% url 'collectionsview' 'Sports' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-sports">
+            <i class="fa-solid fa-dumbbell"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Sports Fitness</span>
+            <span class="sk-cat-tag">Gym &amp; Active</span>
+          </div>
+        </a>
+
+        <!-- 11. Furniture -->
+        <a href="{% url 'collectionsview' 'Furniture' %}" class="sk-cat-pod">
+          <div class="sk-cat-sphere sk-sphere-furniture">
+            <i class="fa-solid fa-chair"></i>
+          </div>
+          <div class="sk-cat-info">
+            <span class="sk-cat-title">Furniture</span>
+            <span class="sk-cat-tag">Modern Living</span>
+          </div>
+        </a>
+
+      </div>
+
+      <!-- Right Arrow Button -->
+      <button class="sk-cat-arrow-btn right" id="catScrollRight" type="button" title="Scroll Right">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+
     </div>
   </div>
 </nav>
+
+<!-- Smooth Auto-Scroll & Pause-On-Hover Script -->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const track = document.getElementById("catScrollTrack");
+  const btnLeft = document.getElementById("catScrollLeft");
+  const btnRight = document.getElementById("catScrollRight");
+
+  if (!track) return;
+
+  // Manual Arrow Scroll
+  if (btnLeft) {
+    btnLeft.addEventListener("click", function() {
+      track.scrollBy({ left: -240, behavior: 'smooth' });
+    });
+  }
+  if (btnRight) {
+    btnRight.addEventListener("click", function() {
+      track.scrollBy({ left: 240, behavior: 'smooth' });
+    });
+  }
+
+  // Auto-scroll logic (gentle and smooth)
+  let isPaused = false;
+  let scrollSpeed = 0.5; // slow speed
+
+  function autoScrollLoop() {
+    if (!isPaused && track) {
+      track.scrollLeft += scrollSpeed;
+      if (track.scrollLeft >= (track.scrollWidth - track.clientWidth - 1)) {
+        track.scrollLeft = 0; // wrap smoothly to beginning
+      }
+    }
+    requestAnimationFrame(autoScrollLoop);
+  }
+
+  // Pause immediately when cursor enters the category bar
+  track.addEventListener("mouseenter", function() { isPaused = true; });
+  track.addEventListener("mouseleave", function() { isPaused = false; });
+  track.addEventListener("touchstart", function() { isPaused = true; }, { passive: true });
+  track.addEventListener("touchend", function() { isPaused = false; }, { passive: true });
+
+  requestAnimationFrame(autoScrollLoop);
+});
+</script>

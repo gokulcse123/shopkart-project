@@ -19,6 +19,10 @@ class Category(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        verbose_name = "Category"
+        verbose_name_plural = "Categories"
+
 class Product(models.Model):
     category = models.ForeignKey(Category, on_delete=models.CASCADE)  # Fixed spelling
     name = models.CharField(max_length=150, null=False, blank=False)
@@ -35,6 +39,10 @@ class Product(models.Model):
     def __str__(self):
         return self.name
 
+    class Meta:
+        verbose_name = "Product"
+        verbose_name_plural = "Products"
+
 class Cart(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
@@ -45,7 +53,15 @@ class Cart(models.Model):
     def total_cost(self):
         return self.product_qty * self.product.selling_price
 
+    class Meta:
+        verbose_name = "Cart Item"
+        verbose_name_plural = "Customer Carts"
+
 class Favourite(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     product = models.ForeignKey(Product, on_delete=models.CASCADE)
     created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        verbose_name = "Wishlist Item"
+        verbose_name_plural = "Customer Wishlists"
